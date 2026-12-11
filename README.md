@@ -1,10 +1,10 @@
 # USBGuard
 
-A lightweight, native Windows USB kill-switch utility inspired by Tails OS. When an enrolled physical USB flash drive (such as your **Lexar D400**) is unplugged while armed, USBGuard reacts immediately via kernel Plug-and-Play notifications (`WM_DEVICECHANGE`).
+A lightweight, native Windows USB kill-switch utility inspired by Tails OS. When an enrolled physical USB flash drive is unplugged while armed, USBGuard reacts immediately via kernel Plug-and-Play notifications (`WM_DEVICECHANGE`).
 
 ## Features
 
-- **Exact Physical USB Matching (`VID` + `PID` + `SerialNumber`)**: Locks onto the specific hardware serial number of your Lexar D400 (including USB 3.x UASP and composite USB drives), ignoring keyboards, mice, phones, and even other flash drives of the same model.
+- **Exact Physical USB Matching (`VID` + `PID` + `SerialNumber`)**: Locks onto the specific hardware serial number of each enrolled USB drive (including USB 3.x UASP and composite USB drives), ignoring keyboards, mice, phones, and even other flash drives of the same model.
 - **Multi-Device Support**: Add or remove additional physical USB keys at any time through the built-in **Manage Registered USB Keys** window.
 - **Dry-Run Mode Enabled by Default**: Safely tests everything first. When an armed USB key is pulled out in Dry-Run mode, USBGuard runs a brief (~350ms) safe screen-flood preview (if enabled), a small safe diagnostic RAM-scrub check (if enabled), and shows an immediate alert popup, tray notification, and log entry (`usbguard.log`) without shutting down Windows.
 - **Flood Screen on Trigger (Anti-Forensics)**: Immediately covers every connected monitor (multi-monitor & HiDPI aware) with topmost borderless overlays, painting a pass of random visual noise followed by solid black (`#000000`) and flushing DWM (`DwmFlush`) to overwrite visible screen content right before shutdown.
@@ -19,11 +19,11 @@ A lightweight, native Windows USB kill-switch utility inspired by Tails OS. When
 
 ## Quick Start
 
-1. Run **`USBGuard.exe`** (it lives in your system tray).
-2. Plug in your **Lexar D400** flash drive.
-3. In **Manage Registered USB Keys**, select your Lexar D400 (highlighted in light blue), set a label if desired, and click **Add Selected USB Key**.
+1. Download and run **`USBGuard.exe`** (standalone portable `.exe`, no installer or Administrator rights required — it lives in your system tray).
+2. Plug in the USB flash drive you want to use as your kill-switch key.
+3. In **Manage Registered USB Keys**, select your USB drive, set a label if desired, and click **Add Selected USB Key**.
 4. The tray icon turns **Green (Armed)** while `[DRY-RUN]` is active.
-5. **Test it safely:** Unplug your Lexar D400 — you will see the brief screen-flood preview (if enabled) followed by the **KILL SWITCH TRIGGERED (DRY-RUN MODE)** alert summarizing screen flood and RAM scrub results without shutting down your PC.
+5. **Test it safely:** Unplug your registered USB drive — you will see the brief screen-flood preview (if enabled) followed by the **KILL SWITCH TRIGGERED (DRY-RUN MODE)** alert summarizing screen flood and RAM scrub results without shutting down your PC.
 6. Right-click the tray icon to:
    - Toggle **Flood Screen on Trigger (Anti-Forensics)**
    - Toggle **Scrub Free RAM on Trigger (Best-Effort)**
